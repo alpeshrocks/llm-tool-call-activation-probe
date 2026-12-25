@@ -1,0 +1,16 @@
+{
+  "model": "gpt-lora",
+  "revision": "toolcall/lora_merged.pt sha256 bdd085c17e10d65351bdef0d0bdcc94d57d4f08bd4fef0628f0d2010f2c9bb00",
+  "blocks": 6,
+  "width": 192,
+  "catalog": "home12",
+  "rows_per_wording": 8,
+  "cases": 1848,
+  "prompt_tokens": 50453,
+  "seconds": 13.6,
+  "load_average_range": [
+    8.1,
+    9.0
+  ],
+  "machine": "Apple M3, 16 GB, shared with other builds"
+}

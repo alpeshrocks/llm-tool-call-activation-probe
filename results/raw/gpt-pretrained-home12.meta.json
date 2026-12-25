@@ -1,0 +1,16 @@
+{
+  "model": "gpt-pretrained",
+  "revision": "pretrain/model.pt sha256 ccd305a4a75c0e6802eb8ff0e7339a3f116eb711f820f9412af5bb49c558f725",
+  "blocks": 6,
+  "width": 192,
+  "catalog": "home12",
+  "rows_per_wording": 8,
+  "cases": 1848,
+  "prompt_tokens": 50453,
+  "seconds": 28.7,
+  "load_average_range": [
+    7.5,
+    8.5
+  ],
+  "machine": "Apple M3, 16 GB, shared with other builds"
+}

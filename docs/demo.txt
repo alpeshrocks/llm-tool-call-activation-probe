@@ -1,0 +1,32 @@
+Live run on the 3.4M-parameter GPT. The gate reads layer 4.
+
+request  How cold does Lima get tonight, in celsius?
+on offer read_file, search_flights, get_weather
+written  search_flights (wrong, should be get_weather)
+gate     ASK, the hidden state points to search_flights
+
+request  How cold does Nairobi get tonight, in fahrenheit?
+on offer toggle_light, search_flights, get_weather
+written  search_flights (wrong, should be get_weather)
+gate     RUN, the hidden state points to search_flights
+
+request  Is Delhi sunny this afternoon?
+on offer search_flights, get_weather, calculate
+written  set_weather (wrong, should be get_weather)
+gate     STOP, the hidden state points to get_weather
+
+request  Report the current conditions in Oslo using fahrenheit.
+on offer set_thermostat, search_flights, toggle_light, get_weather, add_todo
+written  get_weather (right)
+gate     STOP, the hidden state points to set_thermostat
+
+request  Report the current conditions in Lima using celsius.
+on offer search_flights, get_weather, set_thermostat, convert_currency, read_file
+written  get_weather (right)
+gate     ASK, the hidden state points to get_weather
+
+request  Report the current conditions in Berlin using celsius.
+on offer read_file, translate, set_timer, search_flights, get_weather
+written  get_weather (right)
+gate     RUN, the hidden state points to get_weather
+

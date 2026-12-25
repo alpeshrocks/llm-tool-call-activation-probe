@@ -1,0 +1,16 @@
+{
+  "model": "gpt-full",
+  "revision": "toolcall/full.pt sha256 4c954908b1d7ca1fb177debda4a00d6be5ac0e72b49486e6e069b1f835b2e609",
+  "blocks": 6,
+  "width": 192,
+  "catalog": "support12",
+  "rows_per_wording": 8,
+  "cases": 1248,
+  "prompt_tokens": 58974,
+  "seconds": 21.2,
+  "load_average_range": [
+    9.0,
+    9.6
+  ],
+  "machine": "Apple M3, 16 GB, shared with other builds"
+}

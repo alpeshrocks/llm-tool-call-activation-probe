@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool-call scan</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f6f6f4; --surface: #ffffff; --ink: #191919; --ink-2: #5c5c5c; --line: #e2e2e0;
+  --blue: #257de0; --orange: #f47230; --aqua: #00b894; --yellow: #f2a600; --mute: #b9b9b6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #111111; --surface: #191919; --ink: #efefef; --ink-2: #a6a6a6; --line: #303030;
+    --blue: #338ced; --orange: #e76624; --aqua: #00a888; --yellow: #d28e05; --mute: #5a5a5a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+h2 { font-size: 19px; margin: 0 0 4px; }
+p { margin: 0 0 12px; max-width: 68ch; }
+.sub { color: var(--ink-2); font-size: 14px; }
+section { background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 20px; margin-top: 16px; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 16px; }
+.pair > section { min-width: 0; }
+label { font-size: 14px; color: var(--ink-2); display: inline-flex; gap: 8px; align-items: center; }
+select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  border-radius: 6px; padding: 6px 8px; max-width: 100%; }
+select:focus-visible, summary:focus-visible, .cell:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 20px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 16px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+.tile b { display: block; font-size: 26px; font-weight: 600; }
+.tile span { color: var(--ink-2); font-size: 14px; }
+.request { font-size: 18px; margin: 12px 0 4px; }
+.scroll { overflow-x: auto; }
+svg { display: block; width: 100%; height: auto; font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; }
+svg text { fill: var(--ink-2); }
+svg text.halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+svg text.strong { fill: var(--ink); font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ink-2); margin: 8px 0; }
+.legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.legend i.box { height: 10px; }
+details { margin-top: 12px; font-size: 14px; }
+summary { cursor: pointer; color: var(--ink-2); }
+table { border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; font-size: 13px; }
+th, td { text-align: right; padding: 3px 10px 3px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+th:first-child, td:first-child { text-align: left; }
+#tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--surface); font-size: 13px;
+  line-height: 1.4; padding: 6px 9px; border-radius: 6px; max-width: 280px; opacity: 0; white-space: pre-line; z-index: 2; }
+</style>
+</head>
+<body>
+<main>
+  <h1>When does the tool choice become readable?</h1>
+  <p>Each column is one layer of the model, read just before it writes the tool name. The reader
+  compares the hidden state with one average vector per tool and names the closest tool on offer.
+  Every number comes from the result files in this repository.</p>
+  <div class="controls">
+    <label>Model and tools <select id="run"></select></label>
+    <label>Request <select id="example"></select></label>
+  </div>
+  <div class="tiles" id="tiles"></div>
+  <section>
+    <h2>One request, layer by layer</h2>
+    <p class="sub">Stronger blue means closer to that tool. Shade is relative inside each layer. A dot marks the closest tool.
+    Examples are the first test request of each outcome, not hand-picked.</p>
+    <p class="request" id="request"></p>
+    <p class="sub" id="outcome"></p>
+    <div class="scroll" id="strip"></div>
+  </section>
+  <div class="pair">
+    <section><h2>All test requests</h2><p class="sub">Share where the closest tool is the right one.</p><div id="reading"></div></section>
+    <section><h2>Only the wrong calls</h2><p class="sub">What the hidden state points to when the model writes the wrong tool.</p><div id="wrong"></div></section>
+    <section><h2>As a safety gate</h2><p class="sub">Wrong calls caught against right calls blocked, as the threshold moves.</p><div id="gate"></div></section>
+    <section><h2>Steering</h2><p class="sub">Share of requests that switch to the chosen tool after one push of equal length.</p><div id="steer"></div></section>
+  </div>
+</main>
+<div id="tip" role="status"></div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const RUNS = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const pct = v => (100 * v).toFixed(1) + "%";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const tip = $("tip");
+function hover(node, text) {
+  const show = (x, y) => {
+    tip.textContent = text; tip.style.opacity = 1;
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, x + 12)) + "px";
+    tip.style.top = (y + 16 + h > innerHeight ? y - h - 10 : y + 16) + "px";
+  };
+  node.addEventListener("pointermove", e => show(e.clientX, e.clientY));
+  node.addEventListener("pointerleave", () => { tip.style.opacity = 0; });
+  node.addEventListener("focus", () => { const b = node.getBoundingClientRect(); show(b.left, b.bottom); });
+  node.addEventListener("blur", () => { tip.style.opacity = 0; });
+}
+function table(head, rows) {
+  return `<details><summary>Show the numbers</summary><div class="scroll"><table><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr>` +
+    rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("") + "</table></div></details>";
+}
+const legend = (items, box) => `<div class="legend">${items.map(([n, c]) => `<span><i class="${box ? "box" : ""}" style="background:${c}"></i>${esc(n)}</span>`).join("")}</div>`;
+const W = 480, H = 260, L = 44, R = 14, T = 14, B = 38;
+
+function lines(host, o) {
+  const x = v => L + (W - L - R) * (v - o.x[0]) / ((o.x[o.x.length - 1] - o.x[0]) || 1), y = v => T + (H - T - B) * (1 - v);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label)}">`;
+  for (const g of [0, .25, .5, .75, 1])
+    s += `<line x1="${L}" x2="${W - R}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)"/><text x="${L - 8}" y="${y(g) + 4}" text-anchor="end">${100 * g}%</text>`;
+  for (const t of o.ticks) s += `<text x="${x(t)}" y="${H - B + 18}" text-anchor="middle">${o.tick(t)}</text>`;
+  s += `<text x="${(L + W - R) / 2}" y="${H - 4}" text-anchor="middle">${esc(o.axis)}</text>`;
+  for (const r of o.refs || [])
+    s += `<line x1="${L}" x2="${W - R}" y1="${y(r.v)}" y2="${y(r.v)}" stroke="var(--ink-2)" stroke-width="1.5" stroke-dasharray="6 4"/><text class="halo" x="${L + 6}" y="${y(r.v) + (r.below ? 15 : -6)}">${esc(r.name)} ${pct(r.v)}</text>`;
+  for (const l of o.lines) {
+    s += `<polyline fill="none" stroke="${l.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${l.v.map((v, i) => x(o.x[i]) + "," + y(v)).join(" ")}"/>`;
+    if (o.dots) l.v.forEach((v, i) => { s += `<circle cx="${x(o.x[i])}" cy="${y(v)}" r="4" fill="${l.color}" stroke="var(--surface)" stroke-width="2"/>`; });
+  }
+  s += `<line id="cross" y1="${T}" y2="${H - B}" stroke="var(--ink-2)" opacity="0"/>`;
+  o.x.forEach((v, i) => {
+    const left = i ? (x(o.x[i - 1]) + x(v)) / 2 : L, right = i < o.x.length - 1 ? (x(v) + x(o.x[i + 1])) / 2 : W - R;
+    s += `<rect class="hit" data-i="${i}" x="${left}" y="${T}" width="${right - left}" height="${H - T - B}" fill="transparent"/>`;
+  });
+  host.innerHTML = legend(o.lines.map(l => [l.name, l.color])) + s + "</svg>" +
+    table([o.axis, ...o.lines.map(l => l.name)], o.x.map((v, i) => [o.tick(v), ...o.lines.map(l => pct(l.v[i]))]));
+  const cross = host.querySelector("#cross"); cross.removeAttribute("id");
+  host.querySelectorAll(".hit").forEach(n => {
+    const i = +n.dataset.i;
+    hover(n, `${o.point(o.x[i])}\n` + o.lines.map(l => `${l.name}: ${pct(l.v[i])}`).join("\n"));
+    n.addEventListener("pointerenter", () => { cross.setAttribute("x1", x(o.x[i])); cross.setAttribute("x2", x(o.x[i])); cross.setAttribute("opacity", .5); });
+    n.addEventListener("pointerleave", () => cross.setAttribute("opacity", 0));
+  });
+}
+
+function strip(host, ex, gateLayer) {
+  const n = ex.similarity.length, left = 168, top = 8, cw = Math.max(16, Math.min(96, (1000 - left) / n)), ch = 34, w = left + cw * n + 4;
+  const every = Math.ceil(26 / cw);
+  let s = `<svg viewBox="0 0 ${w} ${top + ch * ex.offered.length + 24}" style="min-width:${Math.min(w, 680)}px;max-width:${w}px" role="img" aria-label="Closeness of the hidden state to each tool, by layer">`;
+  ex.offered.forEach((tool, r) => {
+    const tags = [tool === ex.right ? "right" : "", tool === ex.written ? "written" : ""].filter(Boolean).join(", ");
+    const y = top + r * ch;
+    s += `<text class="${tags ? "strong" : ""}" x="${left - 12}" y="${y + (tags ? 15 : 21)}" text-anchor="end">${esc(tool)}</text>`;
+    if (tags) s += `<text x="${left - 12}" y="${y + 28}" text-anchor="end">${tags}</text>`;
+    ex.similarity.forEach((row, l) => {
+      const lo = Math.min(...row), hi = Math.max(...row), v = hi - lo < 1e-4 ? 0 : (row[r] - lo) / (hi - lo);
+      s += `<rect class="cell" data-l="${l}" data-r="${r}" x="${left + l * cw + 1}" y="${y + 1}" width="${cw - 2}" height="${ch - 2}" rx="3" fill="color-mix(in srgb, var(--blue) ${(8 + 84 * v).toFixed(0)}%, var(--surface))"/>`;
+      if (hi - lo >= 1e-4 && row[r] === hi) s += `<circle cx="${left + (l + .5) * cw}" cy="${y + ch / 2}" r="4" fill="#fff" pointer-events="none"/>`;
+    });
+  });
+  const base = top + ch * ex.offered.length;
+  for (let l = 0; l < n; l++) if (l % every === 0 || l === n - 1 || l === gateLayer)
+    if (l === gateLayer || Math.abs(l - gateLayer) >= every && (l === n - 1 || n - 1 - l >= every)) s += `<text class="${l === gateLayer ? "strong" : ""}" x="${left + (l + .5) * cw}" y="${base + 16}" text-anchor="middle">${l}</text>`;
+  host.innerHTML = s + "</svg>" + `<p class="sub">Columns are layers. 0 is the token embedding, before any layer. The gate reads layer ${gateLayer}.</p>` + table(["Layer", ...ex.offered], ex.similarity.map((row, l) => [l, ...row.map(v => v.toFixed(3))]));
+  host.querySelectorAll(".cell").forEach(c => hover(c, `Layer ${c.dataset.l}, ${ex.offered[c.dataset.r]}\ncosine similarity ${ex.similarity[c.dataset.l][c.dataset.r].toFixed(3)}`));
+}
+
+function wrongBars(host, run) {
+  const parts = [["right_tool", "The right tool", "var(--blue)"], ["written_tool", "The wrong tool it wrote", "var(--orange)"], ["another_tool", "Some other tool", "var(--mute)"]];
+  const total = run.wrong[0].n;
+  if (!total) { host.innerHTML = "<p>The model made no wrong call to a tool on offer.</p>"; return; }
+  const n = run.wrong.length, slot = (W - L - R) / n, bw = Math.min(24, slot - 2), y = v => T + (H - T - B) * (1 - v);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="What the hidden state points to on wrong calls, by layer">`;
+  for (const g of [0, .25, .5, .75, 1]) s += `<line x1="${L}" x2="${W - R}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)"/><text x="${L - 8}" y="${y(g) + 4}" text-anchor="end">${100 * g}%</text>`;
+  const every = Math.ceil(24 / slot);
+  run.wrong.forEach((row, l) => {
+    let at = 0; const cx = L + slot * (l + .5);
+    for (const [key, , color] of parts) {
+      const v = row[key] / total; if (!v) continue;
+      const h = y(at) - y(at + v);
+      s += `<rect x="${cx - bw / 2}" y="${y(at + v)}" width="${bw}" height="${Math.max(0, h - (at + v < .999 ? 2 : 0))}" fill="${color}"/>`; at += v;
+    }
+    s += `<rect class="hit" data-l="${l}" x="${cx - slot / 2}" y="${T}" width="${slot}" height="${H - T - B}" fill="transparent"/>`;
+    if (l % every === 0) s += `<text x="${cx}" y="${H - B + 18}" text-anchor="middle">${l}</text>`;
+  });
+  s += `<text x="${(L + W - R) / 2}" y="${H - 4}" text-anchor="middle">Layer (${total} wrong calls)</text></svg>`;
+  host.innerHTML = legend(parts.map(p => [p[1], p[2]]), true) + s + table(["Layer", ...parts.map(p => p[1])], run.wrong.map((r, l) => [l, ...parts.map(p => r[p[0]])]));
+  host.querySelectorAll(".hit").forEach(h => { const r = run.wrong[h.dataset.l]; hover(h, `Layer ${h.dataset.l}\n` + parts.map(p => `${p[1]}: ${r[p[0]]} of ${total}`).join("\n")); });
+}
+
+function drawExample(run) {
+  const ex = run.examples[$("example").value];
+  $("example").disabled = !ex;
+  if (!ex) {
+    $("request").textContent = "";
+    $("outcome").textContent = "This model never named a tool that was on offer, so there is no call to show.";
+    $("strip").innerHTML = "";
+    return;
+  }
+  $("request").textContent = `“${ex.request}”`;
+  $("outcome").textContent = `Right tool: ${ex.right}. The model wrote: ${ex.written}. At layer ${run.gate_layer} the hidden state points to: ${ex.pointed}.`;
+  strip($("strip"), ex, run.gate_layer);
+}
+function draw() {
+  const run = RUNS[$("run").value], layers = run.state.map((_, i) => i);
+  $("example").innerHTML = run.examples.map((e, i) => `<option value="${i}">${esc(e.title)}</option>`).join("");
+  $("tiles").innerHTML = [[pct(run.model_right), "of test calls name the right tool"], [pct(run.state[run.gate_layer]), `of requests are read correctly at layer ${run.gate_layer}`],
+    [pct(run.words), "are read correctly from the words alone, without the model"], [`${run.test_wrong} of ${run.test_calls}`, "calls to an offered tool were wrong"]].map(([b, t]) => `<div class="tile"><b>${b}</b><span>${t}</span></div>`).join("");
+  drawExample(run);
+  const reading = [{ name: "Hidden state", color: "var(--blue)", v: run.state }, { name: "Shuffled labels", color: "var(--mute)", v: run.shuffled }];
+  if (run.untrained) reading.splice(1, 0, { name: "Same network, never trained", color: "var(--orange)", v: run.untrained });
+  const step = Math.ceil(run.blocks / 8);
+  lines($("reading"), { x: layers, lines: reading, refs: [{ name: "Words alone", v: run.words, below: run.alone > run.words }].concat(run.alone ? [{ name: "Same model, request only", v: run.alone, below: run.alone <= run.words }] : []), ticks: layers.filter(l => l % step === 0), tick: v => v, axis: "Layer", point: v => `Layer ${v}`, label: "Reading accuracy by layer", dots: run.blocks < 10 });
+  wrongBars($("wrong"), run);
+  const colors = ["var(--blue)", "var(--orange)", "var(--aqua)", "var(--yellow)"];
+  if (!run.enough) $("gate").innerHTML = `<p>${run.test_wrong} wrong calls to a tool on offer. That is too few to draw a trade-off.</p>`;
+  else lines($("gate"), { x: run.blocked, lines: Object.entries(run.caught).map(([name, v], i) => ({ name, v, color: colors[i] })), ticks: [0, .1, .2, .3, .4, .5], tick: v => Math.round(100 * v) + "%", axis: "Right calls blocked", point: v => `${Math.round(100 * v)}% of right calls blocked`, label: "Wrong calls caught against right calls blocked" });
+  const st = run.steering;
+  if (!st) $("steer").innerHTML = "<p>Steering was not run on this pairing.</p>";
+  else lines($("steer"), { x: st.layers, lines: Object.entries(st.lines).map(([name, v], i) => ({ name, v, color: i === 2 ? "var(--mute)" : colors[i] })), refs: [], ticks: st.layers, tick: v => v, axis: "Layer that was pushed", point: v => `Push at layer ${v}`, label: "Steering success by layer", dots: true });
+}
+$("run").innerHTML = RUNS.map((r, i) => `<option value="${i}">${esc(r.title)}</option>`).join("");
+$("run").addEventListener("change", draw);
+$("example").addEventListener("change", () => drawExample(RUNS[$("run").value]));
+draw();
+</script>
+</body>
+</html>

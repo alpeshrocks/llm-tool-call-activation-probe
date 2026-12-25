@@ -1,0 +1,16 @@
+{
+  "model": "gpt-random-2",
+  "revision": "random weights, seed 2",
+  "blocks": 6,
+  "width": 192,
+  "catalog": "home12",
+  "rows_per_wording": 8,
+  "cases": 1848,
+  "prompt_tokens": 50453,
+  "seconds": 43.4,
+  "load_average_range": [
+    6.7,
+    7.8
+  ],
+  "machine": "Apple M3, 16 GB, shared with other builds"
+}

@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5-1.5b",
+  "revision": "mlx-community/Qwen2.5-1.5B-Instruct-4bit@8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+  "blocks": 28,
+  "width": 1536,
+  "catalog": "support12",
+  "rows_per_wording": 4,
+  "cases": 624,
+  "prompt_tokens": 191215,
+  "seconds": 619.0,
+  "load_average_range": [
+    4.3,
+    39.2
+  ],
+  "machine": "Apple M3, 16 GB, shared with other builds"
+}

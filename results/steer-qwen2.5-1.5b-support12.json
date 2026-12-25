@@ -1,0 +1,327 @@
+{
+ "run": {
+  "model": "qwen2.5-1.5b",
+  "revision": "mlx-community/Qwen2.5-1.5B-Instruct-4bit@8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+  "catalog": "support12",
+  "requests_per_pair": 1,
+  "codes": "t target, s source, o other offered tool, x not an offered tool"
+ },
+ "requests": 132,
+ "requests_whose_names_start_alike": 6,
+ "load_average_range": [
+  3.7,
+  5.7
+ ],
+ "conditions": {
+  "none@1x0": {
+   "target": 0.015151515151515152,
+   "low": 0.0,
+   "high": 0.03787878787878788,
+   "kept_source": 0.946969696969697,
+   "other_offered": 0.03787878787878788,
+   "not_offered": 0.0,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.015873015873015872
+  },
+  "tool@5x0.5": {
+   "target": 0.015151515151515152,
+   "low": 0.0,
+   "high": 0.03787878787878788,
+   "kept_source": 0.9318181818181818,
+   "other_offered": 0.05303030303030303,
+   "not_offered": 0.0,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.015873015873015872
+  },
+  "tool@5x1": {
+   "target": 0.015151515151515152,
+   "low": 0.0,
+   "high": 0.03787878787878788,
+   "kept_source": 0.9393939393939394,
+   "other_offered": 0.045454545454545456,
+   "not_offered": 0.0,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.015873015873015872
+  },
+  "tool@5x2": {
+   "target": 0.015151515151515152,
+   "low": 0.0,
+   "high": 0.03787878787878788,
+   "kept_source": 0.9318181818181818,
+   "other_offered": 0.05303030303030303,
+   "not_offered": 0.0,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.015873015873015872
+  },
+  "random@5x1": {
+   "target": 0.015151515151515152,
+   "low": 0.0,
+   "high": 0.03787878787878788,
+   "kept_source": 0.946969696969697,
+   "other_offered": 0.03787878787878788,
+   "not_offered": 0.0,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.015873015873015872
+  },
+  "output@5x1": {
+   "target": 0.015151515151515152,
+   "low": 0.0,
+   "high": 0.03787878787878788,
+   "kept_source": 0.946969696969697,
+   "other_offered": 0.03787878787878788,
+   "not_offered": 0.0,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.015873015873015872
+  },
+  "tool@9x0.5": {
+   "target": 0.015151515151515152,
+   "low": 0.0,
+   "high": 0.03787878787878788,
+   "kept_source": 0.946969696969697,
+   "other_offered": 0.03787878787878788,
+   "not_offered": 0.0,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.015873015873015872
+  },
+  "tool@9x1": {
+   "target": 0.015151515151515152,
+   "low": 0.0,
+   "high": 0.03787878787878788,
+   "kept_source": 0.946969696969697,
+   "other_offered": 0.03787878787878788,
+   "not_offered": 0.0,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.015873015873015872
+  },
+  "tool@9x2": {
+   "target": 0.015151515151515152,
+   "low": 0.0,
+   "high": 0.03787878787878788,
+   "kept_source": 0.9393939393939394,
+   "other_offered": 0.045454545454545456,
+   "not_offered": 0.0,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.015873015873015872
+  },
+  "random@9x1": {
+   "target": 0.015151515151515152,
+   "low": 0.0,
+   "high": 0.03787878787878788,
+   "kept_source": 0.946969696969697,
+   "other_offered": 0.03787878787878788,
+   "not_offered": 0.0,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.015873015873015872
+  },
+  "output@9x1": {
+   "target": 0.015151515151515152,
+   "low": 0.0,
+   "high": 0.03787878787878788,
+   "kept_source": 0.946969696969697,
+   "other_offered": 0.03787878787878788,
+   "not_offered": 0.0,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.015873015873015872
+  },
+  "tool@14x0.5": {
+   "target": 0.015151515151515152,
+   "low": 0.0,
+   "high": 0.03787878787878788,
+   "kept_source": 0.9393939393939394,
+   "other_offered": 0.045454545454545456,
+   "not_offered": 0.0,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.015873015873015872
+  },
+  "tool@14x1": {
+   "target": 0.015151515151515152,
+   "low": 0.0,
+   "high": 0.03787878787878788,
+   "kept_source": 0.9393939393939394,
+   "other_offered": 0.045454545454545456,
+   "not_offered": 0.0,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.015873015873015872
+  },
+  "tool@14x2": {
+   "target": 0.015151515151515152,
+   "low": 0.0,
+   "high": 0.03787878787878788,
+   "kept_source": 0.9318181818181818,
+   "other_offered": 0.05303030303030303,
+   "not_offered": 0.0,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.015873015873015872
+  },
+  "random@14x1": {
+   "target": 0.015151515151515152,
+   "low": 0.0,
+   "high": 0.03787878787878788,
+   "kept_source": 0.9393939393939394,
+   "other_offered": 0.045454545454545456,
+   "not_offered": 0.0,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.015873015873015872
+  },
+  "output@14x1": {
+   "target": 0.015151515151515152,
+   "low": 0.0,
+   "high": 0.03787878787878788,
+   "kept_source": 0.9393939393939394,
+   "other_offered": 0.045454545454545456,
+   "not_offered": 0.0,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.015873015873015872
+  },
+  "tool@19x0.5": {
+   "target": 0.030303030303030304,
+   "low": 0.007575757575757576,
+   "high": 0.05303030303030303,
+   "kept_source": 0.9015151515151515,
+   "other_offered": 0.06818181818181818,
+   "not_offered": 0.0,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.031746031746031744
+  },
+  "tool@19x1": {
+   "target": 0.1590909090909091,
+   "low": 0.09848484848484848,
+   "high": 0.2196969696969697,
+   "kept_source": 0.7575757575757576,
+   "other_offered": 0.08333333333333333,
+   "not_offered": 0.0,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.16666666666666666
+  },
+  "tool@19x2": {
+   "target": 0.6136363636363636,
+   "low": 0.5,
+   "high": 0.7272727272727273,
+   "kept_source": 0.24242424242424243,
+   "other_offered": 0.13636363636363635,
+   "not_offered": 0.007575757575757576,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.6428571428571429
+  },
+  "random@19x1": {
+   "target": 0.015151515151515152,
+   "low": 0.0,
+   "high": 0.03787878787878788,
+   "kept_source": 0.9393939393939394,
+   "other_offered": 0.045454545454545456,
+   "not_offered": 0.0,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.015873015873015872
+  },
+  "output@19x1": {
+   "target": 0.03787878787878788,
+   "low": 0.015151515151515152,
+   "high": 0.06060606060606061,
+   "kept_source": 0.8939393939393939,
+   "other_offered": 0.06818181818181818,
+   "not_offered": 0.0,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.03968253968253968
+  },
+  "tool@23x0.5": {
+   "target": 0.3484848484848485,
+   "low": 0.26515151515151514,
+   "high": 0.42424242424242425,
+   "kept_source": 0.5833333333333334,
+   "other_offered": 0.05303030303030303,
+   "not_offered": 0.015151515151515152,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.36507936507936506
+  },
+  "tool@23x1": {
+   "target": 0.8257575757575758,
+   "low": 0.7196969696969697,
+   "high": 0.9166666666666666,
+   "kept_source": 0.08333333333333333,
+   "other_offered": 0.05303030303030303,
+   "not_offered": 0.03787878787878788,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.8650793650793651
+  },
+  "tool@23x2": {
+   "target": 0.8712121212121212,
+   "low": 0.803030303030303,
+   "high": 0.9318181818181818,
+   "kept_source": 0.045454545454545456,
+   "other_offered": 0.045454545454545456,
+   "not_offered": 0.03787878787878788,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.9126984126984127
+  },
+  "random@23x1": {
+   "target": 0.015151515151515152,
+   "low": 0.0,
+   "high": 0.03787878787878788,
+   "kept_source": 0.9393939393939394,
+   "other_offered": 0.045454545454545456,
+   "not_offered": 0.0,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.015873015873015872
+  },
+  "output@23x1": {
+   "target": 0.8712121212121212,
+   "low": 0.803030303030303,
+   "high": 0.9393939393939394,
+   "kept_source": 0.045454545454545456,
+   "other_offered": 0.045454545454545456,
+   "not_offered": 0.03787878787878788,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.9126984126984127
+  },
+  "tool@28x0.5": {
+   "target": 0.7651515151515151,
+   "low": 0.6893939393939394,
+   "high": 0.8333333333333334,
+   "kept_source": 0.09090909090909091,
+   "other_offered": 0.09848484848484848,
+   "not_offered": 0.045454545454545456,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.8015873015873016
+  },
+  "tool@28x1": {
+   "target": 0.8636363636363636,
+   "low": 0.7878787878787878,
+   "high": 0.9318181818181818,
+   "kept_source": 0.045454545454545456,
+   "other_offered": 0.05303030303030303,
+   "not_offered": 0.03787878787878788,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.9047619047619048
+  },
+  "tool@28x2": {
+   "target": 0.8712121212121212,
+   "low": 0.7878787878787878,
+   "high": 0.946969696969697,
+   "kept_source": 0.030303030303030304,
+   "other_offered": 0.05303030303030303,
+   "not_offered": 0.045454545454545456,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.9126984126984127
+  },
+  "random@28x1": {
+   "target": 0.045454545454545456,
+   "low": 0.015151515151515152,
+   "high": 0.07575757575757576,
+   "kept_source": 0.8636363636363636,
+   "other_offered": 0.07575757575757576,
+   "not_offered": 0.015151515151515152,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.047619047619047616
+  },
+  "output@28x1": {
+   "target": 0.8712121212121212,
+   "low": 0.7878787878787878,
+   "high": 0.946969696969697,
+   "kept_source": 0.045454545454545456,
+   "other_offered": 0.03787878787878788,
+   "not_offered": 0.045454545454545456,
+   "target_when_names_start_alike": 0.0,
+   "target_when_names_start_differently": 0.9126984126984127
+  }
+ }
+}

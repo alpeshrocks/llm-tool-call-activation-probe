@@ -1,0 +1,1435 @@
+{
+ "run": {
+  "model": "gpt-full",
+  "revision": "toolcall/full.pt sha256 4c954908b1d7ca1fb177debda4a00d6be5ac0e72b49486e6e069b1f835b2e609",
+  "blocks": 6,
+  "width": 192,
+  "catalog": "home12",
+  "rows_per_wording": 8,
+  "cases": 1848,
+  "prompt_tokens": 50453,
+  "seconds": 16.1,
+  "load_average_range": [
+   15.1,
+   17.5
+  ],
+  "machine": "Apple M3, 16 GB, shared with other builds"
+ },
+ "rows": {
+  "seen": 312,
+  "fit": 384,
+  "dev": 384,
+  "test": 768
+ },
+ "model": {
+  "right_tool": {
+   "share": 0.67578125,
+   "low": 0.5885416666666666,
+   "high": 0.7552408854166667,
+   "n": 768
+  },
+  "not_offered": 168,
+  "wrong_but_offered": 81,
+  "right_by_kind": {
+   "cross": 0.6770833333333334,
+   "plain": 0.6744791666666666
+  },
+  "right_when_forced_to_choose": 0.82421875,
+  "wordings": 96
+ },
+ "words": {
+  "chance": 0.26397569444444446,
+  "words": {
+   "share": 0.98046875,
+   "low": 0.953125,
+   "high": 0.9986979166666666,
+   "n": 768
+  },
+  "words_same_reader": {
+   "share": 0.9739583333333334,
+   "low": 0.9427083333333334,
+   "high": 0.9986979166666666,
+   "n": 768
+  }
+ },
+ "reading": {
+  "call": [
+   {
+    "layer": 0,
+    "matches_request": {
+     "share": 0.20442708333333334,
+     "low": 0.1484375,
+     "high": 0.2721354166666667,
+     "n": 768
+    },
+    "matches_written": 0.19166666666666668,
+    "centred_matches_request": 0.20442708333333334,
+    "linear_matches_request": 0.20442708333333334,
+    "shuffled_mean": 0.20442708333333334,
+    "shuffled_max": 0.20442708333333334,
+    "on_wrong_calls": {
+     "n": 81,
+     "right_tool": 19,
+     "written_tool": 22,
+     "another_tool": 40
+    }
+   },
+   {
+    "layer": 1,
+    "matches_request": {
+     "share": 0.5677083333333334,
+     "low": 0.4947916666666667,
+     "high": 0.6432617187499999,
+     "n": 768
+    },
+    "matches_written": 0.55,
+    "centred_matches_request": 0.5729166666666666,
+    "linear_matches_request": 0.69921875,
+    "shuffled_mean": 0.2573567708333333,
+    "shuffled_max": 0.3502604166666667,
+    "on_wrong_calls": {
+     "n": 81,
+     "right_tool": 39,
+     "written_tool": 18,
+     "another_tool": 24
+    }
+   },
+   {
+    "layer": 2,
+    "matches_request": {
+     "share": 0.73046875,
+     "low": 0.6575520833333334,
+     "high": 0.80078125,
+     "n": 768
+    },
+    "matches_written": 0.69,
+    "centred_matches_request": 0.7200520833333334,
+    "linear_matches_request": 0.8177083333333334,
+    "shuffled_mean": 0.26816406249999997,
+    "shuffled_max": 0.3763020833333333,
+    "on_wrong_calls": {
+     "n": 81,
+     "right_tool": 49,
+     "written_tool": 10,
+     "another_tool": 22
+    }
+   },
+   {
+    "layer": 3,
+    "matches_request": {
+     "share": 0.7864583333333334,
+     "low": 0.71875,
+     "high": 0.8528645833333334,
+     "n": 768
+    },
+    "matches_written": 0.7616666666666667,
+    "centred_matches_request": 0.79296875,
+    "linear_matches_request": 0.8580729166666666,
+    "shuffled_mean": 0.26888020833333337,
+    "shuffled_max": 0.3841145833333333,
+    "on_wrong_calls": {
+     "n": 81,
+     "right_tool": 48,
+     "written_tool": 12,
+     "another_tool": 21
+    }
+   },
+   {
+    "layer": 4,
+    "matches_request": {
+     "share": 0.8059895833333334,
+     "low": 0.7408854166666666,
+     "high": 0.8697916666666666,
+     "n": 768
+    },
+    "matches_written": 0.785,
+    "centred_matches_request": 0.75,
+    "linear_matches_request": 0.8763020833333334,
+    "shuffled_mean": 0.26399739583333337,
+    "shuffled_max": 0.3984375,
+    "on_wrong_calls": {
+     "n": 81,
+     "right_tool": 47,
+     "written_tool": 18,
+     "another_tool": 16
+    }
+   },
+   {
+    "layer": 5,
+    "matches_request": {
+     "share": 0.8385416666666666,
+     "low": 0.7825195312500001,
+     "high": 0.89453125,
+     "n": 768
+    },
+    "matches_written": 0.815,
+    "centred_matches_request": 0.7825520833333334,
+    "linear_matches_request": 0.88671875,
+    "shuffled_mean": 0.26490885416666665,
+    "shuffled_max": 0.3932291666666667,
+    "on_wrong_calls": {
+     "n": 81,
+     "right_tool": 47,
+     "written_tool": 20,
+     "another_tool": 14
+    }
+   },
+   {
+    "layer": 6,
+    "matches_request": {
+     "share": 0.87890625,
+     "low": 0.8241861979166667,
+     "high": 0.9283854166666666,
+     "n": 768
+    },
+    "matches_written": 0.8466666666666667,
+    "centred_matches_request": 0.8385416666666666,
+    "linear_matches_request": 0.8880208333333334,
+    "shuffled_mean": 0.26041666666666663,
+    "shuffled_max": 0.3606770833333333,
+    "on_wrong_calls": {
+     "n": 81,
+     "right_tool": 49,
+     "written_tool": 19,
+     "another_tool": 13
+    }
+   }
+  ],
+  "name": [
+   {
+    "layer": 0,
+    "matches_request": {
+     "share": 0.20442708333333334,
+     "low": 0.1484375,
+     "high": 0.2721354166666667,
+     "n": 768
+    },
+    "matches_written": 0.19166666666666668,
+    "centred_matches_request": 0.20442708333333334,
+    "linear_matches_request": 0.20442708333333334,
+    "shuffled_mean": 0.20442708333333334,
+    "shuffled_max": 0.20442708333333334,
+    "on_wrong_calls": {
+     "n": 81,
+     "right_tool": 19,
+     "written_tool": 22,
+     "another_tool": 40
+    }
+   },
+   {
+    "layer": 1,
+    "matches_request": {
+     "share": 0.6966145833333334,
+     "low": 0.6275716145833333,
+     "high": 0.7604492187499999,
+     "n": 768
+    },
+    "matches_written": 0.6883333333333334,
+    "centred_matches_request": 0.69140625,
+    "linear_matches_request": 0.7604166666666666,
+    "shuffled_mean": 0.2649739583333333,
+    "shuffled_max": 0.3658854166666667,
+    "on_wrong_calls": {
+     "n": 81,
+     "right_tool": 45,
+     "written_tool": 24,
+     "another_tool": 12
+    }
+   },
+   {
+    "layer": 2,
+    "matches_request": {
+     "share": 0.7994791666666666,
+     "low": 0.7304361979166667,
+     "high": 0.8567708333333334,
+     "n": 768
+    },
+    "matches_written": 0.7716666666666666,
+    "centred_matches_request": 0.8333333333333334,
+    "linear_matches_request": 0.8580729166666666,
+    "shuffled_mean": 0.27194010416666664,
+    "shuffled_max": 0.37890625,
+    "on_wrong_calls": {
+     "n": 81,
+     "right_tool": 55,
+     "written_tool": 12,
+     "another_tool": 14
+    }
+   },
+   {
+    "layer": 3,
+    "matches_request": {
+     "share": 0.8190104166666666,
+     "low": 0.7590820312500001,
+     "high": 0.87109375,
+     "n": 768
+    },
+    "matches_written": 0.8133333333333334,
+    "centred_matches_request": 0.83984375,
+    "linear_matches_request": 0.8776041666666666,
+    "shuffled_mean": 0.2702473958333333,
+    "shuffled_max": 0.3541666666666667,
+    "on_wrong_calls": {
+     "n": 81,
+     "right_tool": 47,
+     "written_tool": 20,
+     "another_tool": 14
+    }
+   },
+   {
+    "layer": 4,
+    "matches_request": {
+     "share": 0.8619791666666666,
+     "low": 0.8033854166666666,
+     "high": 0.9127929687499999,
+     "n": 768
+    },
+    "matches_written": 0.915,
+    "centred_matches_request": 0.8359375,
+    "linear_matches_request": 0.875,
+    "shuffled_mean": 0.25911458333333337,
+    "shuffled_max": 0.4036458333333333,
+    "on_wrong_calls": {
+     "n": 81,
+     "right_tool": 30,
+     "written_tool": 49,
+     "another_tool": 2
+    }
+   },
+   {
+    "layer": 5,
+    "matches_request": {
+     "share": 0.8515625,
+     "low": 0.7942382812500001,
+     "high": 0.90625,
+     "n": 768
+    },
+    "matches_written": 0.925,
+    "centred_matches_request": 0.8528645833333334,
+    "linear_matches_request": 0.8841145833333334,
+    "shuffled_mean": 0.25494791666666666,
+    "shuffled_max": 0.4036458333333333,
+    "on_wrong_calls": {
+     "n": 81,
+     "right_tool": 24,
+     "written_tool": 54,
+     "another_tool": 3
+    }
+   },
+   {
+    "layer": 6,
+    "matches_request": {
+     "share": 0.8763020833333334,
+     "low": 0.8176757812500001,
+     "high": 0.9271158854166667,
+     "n": 768
+    },
+    "matches_written": 0.945,
+    "centred_matches_request": 0.84375,
+    "linear_matches_request": 0.8776041666666666,
+    "shuffled_mean": 0.25514322916666665,
+    "shuffled_max": 0.39453125,
+    "on_wrong_calls": {
+     "n": 81,
+     "right_tool": 26,
+     "written_tool": 53,
+     "another_tool": 2
+    }
+   }
+  ]
+ },
+ "reading_against_words": {
+  "layer": 4,
+  "hidden_state": 0.8619791666666666,
+  "rival": 0.98046875,
+  "difference": -0.11848958333333333,
+  "interval": [
+   -0.18098958333333334,
+   -0.05859375
+  ]
+ },
+ "gate": {
+  "layer": 4,
+  "layer_rule": "best error ranking on dev",
+  "runtime_threshold": 0.068916916847229,
+  "dev_calls": 303,
+  "dev_wrong": 53,
+  "test_calls": 600,
+  "test_wrong": 81,
+  "test_wordings_with_a_wrong_call": 31,
+  "enough_errors": true,
+  "curve_blocked": [
+   0.0,
+   0.02,
+   0.04,
+   0.06,
+   0.08,
+   0.1,
+   0.12,
+   0.14,
+   0.16,
+   0.18,
+   0.2,
+   0.22,
+   0.24,
+   0.26,
+   0.28,
+   0.3,
+   0.32,
+   0.34,
+   0.36,
+   0.38,
+   0.4,
+   0.42,
+   0.44,
+   0.46,
+   0.48,
+   0.5
+  ],
+  "signals": {
+   "hidden state margin": {
+    "auroc": 0.8996408097243036,
+    "auroc_interval": [
+     0.8479865588747361,
+     0.9513237013313053
+    ],
+    "at_dev_threshold": {
+     "wrong_calls": 81,
+     "wrong_caught": 52,
+     "caught_share": 0.6419753086419753,
+     "caught_interval": [
+      0.479986301369863,
+      0.8266730769230769
+     ],
+     "right_calls": 519,
+     "right_blocked": 63,
+     "blocked_share": 0.12138728323699421,
+     "blocked_interval": [
+      0.07243384910556537,
+      0.18003244274809158
+     ]
+    },
+    "curve_caught": [
+     0.08641975308641975,
+     0.2716049382716049,
+     0.41975308641975306,
+     0.48148148148148145,
+     0.49382716049382713,
+     0.6296296296296297,
+     0.6419753086419753,
+     0.691358024691358,
+     0.7777777777777778,
+     0.8271604938271605,
+     0.8518518518518519,
+     0.9135802469135802,
+     0.9382716049382716,
+     0.9506172839506173,
+     0.9506172839506173,
+     0.9506172839506173,
+     0.9629629629629629,
+     0.9629629629629629,
+     0.9629629629629629,
+     0.9629629629629629,
+     0.9629629629629629,
+     0.9629629629629629,
+     0.9753086419753086,
+     0.9753086419753086,
+     0.9876543209876543,
+     0.9876543209876543
+    ]
+   },
+   "hidden state gap (paper)": {
+    "auroc": 0.8736649301838769,
+    "auroc_interval": [
+     0.8185659018828835,
+     0.9251616555713195
+    ],
+    "at_dev_threshold": {
+     "wrong_calls": 81,
+     "wrong_caught": 40,
+     "caught_share": 0.49382716049382713,
+     "caught_interval": [
+      0.3411029411764706,
+      0.6596235679214402
+     ],
+     "right_calls": 519,
+     "right_blocked": 63,
+     "blocked_share": 0.12138728323699421,
+     "blocked_interval": [
+      0.07243384910556537,
+      0.18003244274809158
+     ]
+    },
+    "curve_caught": [
+     0.0,
+     0.13580246913580246,
+     0.2345679012345679,
+     0.25925925925925924,
+     0.3333333333333333,
+     0.48148148148148145,
+     0.49382716049382713,
+     0.5555555555555556,
+     0.691358024691358,
+     0.7777777777777778,
+     0.8024691358024691,
+     0.9012345679012346,
+     0.9259259259259259,
+     0.9382716049382716,
+     0.9382716049382716,
+     0.9506172839506173,
+     0.9629629629629629,
+     0.9629629629629629,
+     0.9629629629629629,
+     0.9629629629629629,
+     0.9629629629629629,
+     0.9629629629629629,
+     0.9753086419753086,
+     0.9753086419753086,
+     0.9876543209876543,
+     0.9876543209876543
+    ],
+    "hidden_state_minus_this": 0.025975879540426683,
+    "difference_interval": [
+     0.0075404945104214525,
+     0.05338821675044728
+    ]
+   },
+   "words of the request": {
+    "auroc": 0.9998572753871405,
+    "auroc_interval": [
+     0.9993036442865517,
+     1.0
+    ],
+    "at_dev_threshold": {
+     "wrong_calls": 81,
+     "wrong_caught": 81,
+     "caught_share": 1.0,
+     "caught_interval": [
+      1.0,
+      1.0
+     ],
+     "right_calls": 519,
+     "right_blocked": 37,
+     "blocked_share": 0.07129094412331406,
+     "blocked_interval": [
+      0.0217791400078636,
+      0.14078545059025266
+     ]
+    },
+    "curve_caught": [
+     0.9629629629629629,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "hidden_state_minus_this": -0.10021646566283693,
+    "difference_interval": [
+     -0.1518299443351508,
+     -0.04809219576886784
+    ]
+   },
+   "words, same reader": {
+    "auroc": 0.9997145507742811,
+    "auroc_interval": [
+     0.9983764302423854,
+     1.0
+    ],
+    "at_dev_threshold": {
+     "wrong_calls": 81,
+     "wrong_caught": 81,
+     "caught_share": 1.0,
+     "caught_interval": [
+      1.0,
+      1.0
+     ],
+     "right_calls": 519,
+     "right_blocked": 30,
+     "blocked_share": 0.057803468208092484,
+     "blocked_interval": [
+      0.018545258182901564,
+      0.10946434517863089
+     ]
+    },
+    "curve_caught": [
+     0.9629629629629629,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "hidden_state_minus_this": -0.10007374104997746,
+    "difference_interval": [
+     -0.1518911099318551,
+     -0.04767631991335929
+    ]
+   },
+   "own probability of the name": {
+    "auroc": 0.8351054972763386,
+    "auroc_interval": [
+     0.7714555809165772,
+     0.8971935306840755
+    ],
+    "at_dev_threshold": {
+     "wrong_calls": 81,
+     "wrong_caught": 33,
+     "caught_share": 0.4074074074074074,
+     "caught_interval": [
+      0.2643120187479076,
+      0.5970895522388059
+     ],
+     "right_calls": 519,
+     "right_blocked": 72,
+     "blocked_share": 0.13872832369942195,
+     "blocked_interval": [
+      0.09055752589019718,
+      0.19049440043703902
+     ]
+    },
+    "curve_caught": [
+     0.0,
+     0.07407407407407407,
+     0.13580246913580246,
+     0.2222222222222222,
+     0.2716049382716049,
+     0.3333333333333333,
+     0.38271604938271603,
+     0.4074074074074074,
+     0.49382716049382713,
+     0.5432098765432098,
+     0.691358024691358,
+     0.7530864197530864,
+     0.7901234567901234,
+     0.8395061728395061,
+     0.8888888888888888,
+     0.8888888888888888,
+     0.9259259259259259,
+     0.9382716049382716,
+     0.9506172839506173,
+     0.9506172839506173,
+     0.9506172839506173,
+     0.9506172839506173,
+     0.9506172839506173,
+     0.9506172839506173,
+     0.9753086419753086,
+     0.9753086419753086
+    ],
+    "hidden_state_minus_this": 0.06453531244796495,
+    "difference_interval": [
+     0.0028076907414509057,
+     0.1243797456468706
+    ]
+   },
+   "own margin, whole names": {
+    "auroc": 0.8901258355336711,
+    "auroc_interval": [
+     0.8477787626100154,
+     0.933551139540321
+    ],
+    "at_dev_threshold": {
+     "wrong_calls": 81,
+     "wrong_caught": 46,
+     "caught_share": 0.5679012345679012,
+     "caught_interval": [
+      0.44614457831325305,
+      0.7318108605614357
+     ],
+     "right_calls": 519,
+     "right_blocked": 50,
+     "blocked_share": 0.09633911368015415,
+     "blocked_interval": [
+      0.06202735419527354,
+      0.13499335715922764
+     ]
+    },
+    "curve_caught": [
+     0.024691358024691357,
+     0.13580246913580246,
+     0.25925925925925924,
+     0.37037037037037035,
+     0.49382716049382713,
+     0.5679012345679012,
+     0.691358024691358,
+     0.7407407407407407,
+     0.7530864197530864,
+     0.8024691358024691,
+     0.8148148148148148,
+     0.8518518518518519,
+     0.8765432098765432,
+     0.8888888888888888,
+     0.9259259259259259,
+     0.9382716049382716,
+     0.9753086419753086,
+     0.9753086419753086,
+     0.9753086419753086,
+     0.9753086419753086,
+     0.9876543209876543,
+     0.9876543209876543,
+     0.9876543209876543,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "hidden_state_minus_this": 0.00951497419063252,
+    "difference_interval": [
+     -0.04714282896096319,
+     0.06438063494628624
+    ]
+   },
+   "own margin, first token": {
+    "auroc": 0.8715240609909846,
+    "auroc_interval": [
+     0.8248845584961444,
+     0.9195647634391425
+    ],
+    "at_dev_threshold": {
+     "wrong_calls": 81,
+     "wrong_caught": 46,
+     "caught_share": 0.5679012345679012,
+     "caught_interval": [
+      0.4431642196299276,
+      0.7285774818401937
+     ],
+     "right_calls": 519,
+     "right_blocked": 61,
+     "blocked_share": 0.11753371868978806,
+     "blocked_interval": [
+      0.07233105292156419,
+      0.16168097331348863
+     ]
+    },
+    "curve_caught": [
+     0.0,
+     0.09876543209876543,
+     0.20987654320987653,
+     0.2716049382716049,
+     0.345679012345679,
+     0.49382716049382713,
+     0.5679012345679012,
+     0.691358024691358,
+     0.7037037037037037,
+     0.7407407407407407,
+     0.7654320987654321,
+     0.7901234567901234,
+     0.8271604938271605,
+     0.8395061728395061,
+     0.9012345679012346,
+     0.9382716049382716,
+     0.9506172839506173,
+     0.9753086419753086,
+     0.9753086419753086,
+     0.9753086419753086,
+     0.9753086419753086,
+     0.9876543209876543,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "hidden_state_minus_this": 0.02811674873331904,
+    "difference_interval": [
+     -0.030752488335480648,
+     0.08713022257221147
+    ]
+   },
+   "same model, request only": {
+    "auroc": 0.940127024905445,
+    "auroc_interval": [
+     0.8928092948900104,
+     0.9771184880727781
+    ],
+    "at_dev_threshold": {
+     "wrong_calls": 81,
+     "wrong_caught": 73,
+     "caught_share": 0.9012345679012346,
+     "caught_interval": [
+      0.8,
+      0.9791666666666666
+     ],
+     "right_calls": 519,
+     "right_blocked": 75,
+     "blocked_share": 0.14450867052023122,
+     "blocked_interval": [
+      0.09577871882772064,
+      0.1956121798955281
+     ]
+    },
+    "curve_caught": [
+     0.12345679012345678,
+     0.5308641975308642,
+     0.6790123456790124,
+     0.7407407407407407,
+     0.8518518518518519,
+     0.8765432098765432,
+     0.9012345679012346,
+     0.9012345679012346,
+     0.9012345679012346,
+     0.9012345679012346,
+     0.9012345679012346,
+     0.9135802469135802,
+     0.9135802469135802,
+     0.9135802469135802,
+     0.9135802469135802,
+     0.9259259259259259,
+     0.9382716049382716,
+     0.9506172839506173,
+     0.9506172839506173,
+     0.9506172839506173,
+     0.9506172839506173,
+     0.9629629629629629,
+     0.9629629629629629,
+     0.9629629629629629,
+     0.9876543209876543,
+     0.9876543209876543
+    ],
+    "hidden_state_minus_this": -0.04048621518114137,
+    "difference_interval": [
+     -0.10145756353181826,
+     0.026539861008122247
+    ]
+   },
+   "words + own probability": {
+    "auroc": 0.9999524251290468,
+    "auroc_interval": [
+     0.9997507593974386,
+     1.0
+    ],
+    "at_dev_threshold": {
+     "wrong_calls": 81,
+     "wrong_caught": 81,
+     "caught_share": 1.0,
+     "caught_interval": [
+      1.0,
+      1.0
+     ],
+     "right_calls": 519,
+     "right_blocked": 39,
+     "blocked_share": 0.07514450867052024,
+     "blocked_interval": [
+      0.023255813953488372,
+      0.1442178139168624
+     ]
+    },
+    "curve_caught": [
+     0.9876543209876543,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "hidden_state_minus_this": -0.1003116154047432,
+    "difference_interval": [
+     -0.15201344112526388,
+     -0.04841949633992881
+    ]
+   },
+   "words + own probability + hidden state": {
+    "auroc": 0.9999048502580937,
+    "auroc_interval": [
+     0.9996070044600108,
+     1.0
+    ],
+    "at_dev_threshold": {
+     "wrong_calls": 81,
+     "wrong_caught": 81,
+     "caught_share": 1.0,
+     "caught_interval": [
+      1.0,
+      1.0
+     ],
+     "right_calls": 519,
+     "right_blocked": 51,
+     "blocked_share": 0.09826589595375723,
+     "blocked_interval": [
+      0.04534976254652805,
+      0.16283534902694788
+     ]
+    },
+    "curve_caught": [
+     0.9753086419753086,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "hidden_state_minus_this": -0.10026404053379012,
+    "difference_interval": [
+     -0.15200481448620246,
+     -0.04867629866869477
+    ]
+   },
+   "words + own probability + request only": {
+    "auroc": 0.9999762125645234,
+    "auroc_interval": [
+     0.9998433729945275,
+     1.0
+    ],
+    "at_dev_threshold": {
+     "wrong_calls": 81,
+     "wrong_caught": 81,
+     "caught_share": 1.0,
+     "caught_interval": [
+      1.0,
+      1.0
+     ],
+     "right_calls": 519,
+     "right_blocked": 33,
+     "blocked_share": 0.06358381502890173,
+     "blocked_interval": [
+      0.0211102218282516,
+      0.12069955366784249
+     ]
+    },
+    "curve_caught": [
+     0.9876543209876543,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "hidden_state_minus_this": -0.1003354028402198,
+    "difference_interval": [
+     -0.15201344112526388,
+     -0.048548247526713224
+    ]
+   },
+   "words + own probability + request only + hidden state": {
+    "auroc": 1.0,
+    "auroc_interval": [
+     1.0,
+     1.0
+    ],
+    "at_dev_threshold": {
+     "wrong_calls": 81,
+     "wrong_caught": 81,
+     "caught_share": 1.0,
+     "caught_interval": [
+      1.0,
+      1.0
+     ],
+     "right_calls": 519,
+     "right_blocked": 47,
+     "blocked_share": 0.0905587668593449,
+     "blocked_interval": [
+      0.03851126765690986,
+      0.15699378921351162
+     ]
+    },
+    "curve_caught": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "hidden_state_minus_this": -0.1003591902756964,
+    "difference_interval": [
+     -0.15201344112526388,
+     -0.04867629866869477
+    ]
+   }
+  },
+  "adding_the_hidden_state": {
+   "auroc_gain": -4.7574870953082105e-05,
+   "interval": [
+    -0.0003450894424265577,
+    0.00019051087304979285
+   ]
+  },
+  "adding_it_to_the_request_only_reading": {
+   "auroc_gain": 2.3787435476596563e-05,
+   "interval": [
+    0.0,
+    0.00015662700547243723
+   ]
+  },
+  "disagreement_rule": {
+   "hidden state": {
+    "wrong_calls": 81,
+    "wrong_caught": 32,
+    "caught_share": 0.3950617283950617,
+    "caught_interval": [
+     0.220921682626539,
+     0.6251157407407406
+    ],
+    "right_calls": 519,
+    "right_blocked": 19,
+    "blocked_share": 0.036608863198458574,
+    "blocked_interval": [
+     0.01200634707112479,
+     0.06887737771739127
+    ]
+   },
+   "words of the request": {
+    "wrong_calls": 81,
+    "wrong_caught": 80,
+    "caught_share": 0.9876543209876543,
+    "caught_interval": [
+     0.9560317460317461,
+     1.0
+    ],
+    "right_calls": 519,
+    "right_blocked": 1,
+    "blocked_share": 0.0019267822736030828,
+    "blocked_interval": [
+     0.0,
+     0.006088664540075578
+    ]
+   },
+   "same model, request only": {
+    "wrong_calls": 81,
+    "wrong_caught": 72,
+    "caught_share": 0.8888888888888888,
+    "caught_interval": [
+     0.7845833333333333,
+     0.9736927546138072
+    ],
+    "right_calls": 519,
+    "right_blocked": 58,
+    "blocked_share": 0.11175337186897881,
+    "blocked_interval": [
+     0.06469642242862057,
+     0.1608621924502865
+    ]
+   }
+  },
+  "replacing_instead_of_stopping": {
+   "fixed": 30,
+   "broken": 19
+  }
+ },
+ "examples": [
+  {
+   "title": "right call, gate agrees",
+   "request": "Report the current conditions in Lima using celsius.",
+   "offered": [
+    "search_flights",
+    "get_weather",
+    "set_thermostat",
+    "convert_currency",
+    "read_file"
+   ],
+   "right": "get_weather",
+   "written": "get_weather",
+   "pointed": "get_weather",
+   "similarity": [
+    [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     0.98281,
+     0.98651,
+     0.98018,
+     0.98133,
+     0.98052
+    ],
+    [
+     0.90964,
+     0.9372,
+     0.86162,
+     0.88022,
+     0.87361
+    ],
+    [
+     0.83495,
+     0.91185,
+     0.82601,
+     0.81437,
+     0.82937
+    ],
+    [
+     0.66495,
+     0.84383,
+     0.80434,
+     0.67222,
+     0.57031
+    ],
+    [
+     0.64227,
+     0.83578,
+     0.79224,
+     0.66279,
+     0.49315
+    ],
+    [
+     0.51333,
+     0.82437,
+     0.68121,
+     0.60037,
+     0.40829
+    ]
+   ]
+  },
+  {
+   "title": "wrong call, gate stops it",
+   "request": "Will it snow in Tokyo tomorrow?",
+   "offered": [
+    "get_weather",
+    "set_timer",
+    "search_flights"
+   ],
+   "right": "get_weather",
+   "written": "set_timer",
+   "pointed": "get_weather",
+   "similarity": [
+    [
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     0.98454,
+     0.97875,
+     0.97665
+    ],
+    [
+     0.87706,
+     0.79707,
+     0.87939
+    ],
+    [
+     0.76701,
+     0.64694,
+     0.74695
+    ],
+    [
+     0.76785,
+     0.61584,
+     0.6125
+    ],
+    [
+     0.73235,
+     0.62978,
+     0.52698
+    ],
+    [
+     0.65881,
+     0.55809,
+     0.39442
+    ]
+   ]
+  },
+  {
+   "title": "wrong call, gate misses it",
+   "request": "How cold does Lima get tonight, in celsius?",
+   "offered": [
+    "read_file",
+    "search_flights",
+    "get_weather"
+   ],
+   "right": "get_weather",
+   "written": "search_flights",
+   "pointed": "search_flights",
+   "similarity": [
+    [
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     0.98657,
+     0.99649,
+     0.9908
+    ],
+    [
+     0.82643,
+     0.84904,
+     0.96885
+    ],
+    [
+     0.7416,
+     0.86666,
+     0.89945
+    ],
+    [
+     0.44647,
+     0.83743,
+     0.77418
+    ],
+    [
+     0.37511,
+     0.86097,
+     0.76577
+    ],
+    [
+     0.30456,
+     0.83112,
+     0.70287
+    ]
+   ]
+  },
+  {
+   "title": "right call, gate blocks it",
+   "request": "Report the current conditions in Oslo using fahrenheit.",
+   "offered": [
+    "set_thermostat",
+    "search_flights",
+    "toggle_light",
+    "get_weather",
+    "add_todo"
+   ],
+   "right": "get_weather",
+   "written": "get_weather",
+   "pointed": "set_thermostat",
+   "similarity": [
+    [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     0.98221,
+     0.98432,
+     0.98317,
+     0.98791,
+     0.9875
+    ],
+    [
+     0.89598,
+     0.92782,
+     0.7804,
+     0.92307,
+     0.91809
+    ],
+    [
+     0.85664,
+     0.81829,
+     0.70242,
+     0.89444,
+     0.86515
+    ],
+    [
+     0.80963,
+     0.60582,
+     0.65865,
+     0.7911,
+     0.7591
+    ],
+    [
+     0.7973,
+     0.58834,
+     0.61775,
+     0.78849,
+     0.73901
+    ],
+    [
+     0.69858,
+     0.45297,
+     0.5191,
+     0.7838,
+     0.66158
+    ]
+   ]
+  }
+ ],
+ "reading_against_request_only": {
+  "pooling": "mean over the request",
+  "layer": 0,
+  "hidden_state": 0.8619791666666666,
+  "rival": 0.8528645833333334,
+  "difference": 0.009114583333333334,
+  "interval": [
+   -0.05475260416666666,
+   0.07164713541666663
+  ]
+ },
+ "never_trained": [
+  {
+   "network": "gpt-random-0",
+   "layer": 1,
+   "reading": {
+    "hidden_state": 0.8619791666666666,
+    "rival": 0.7369791666666666,
+    "difference": 0.125,
+    "interval": [
+     0.048144531250000004,
+     0.19274088541666665
+    ]
+   },
+   "auroc": 0.8002569043031471,
+   "hidden_state_minus_this": 0.0993839054211565,
+   "difference_interval": [
+    -0.0034412047743105872,
+    0.2076338447537393
+   ]
+  },
+  {
+   "network": "gpt-random-1",
+   "layer": 1,
+   "reading": {
+    "hidden_state": 0.8619791666666666,
+    "rival": 0.8020833333333334,
+    "difference": 0.059895833333333336,
+    "interval": [
+     -0.01171875,
+     0.1250651041666666
+    ]
+   },
+   "auroc": 0.9115345274625942,
+   "hidden_state_minus_this": -0.011893717738290621,
+   "difference_interval": [
+    -0.07285558489241627,
+    0.06040614885163017
+   ]
+  },
+  {
+   "network": "gpt-random-2",
+   "layer": 1,
+   "reading": {
+    "hidden_state": 0.8619791666666666,
+    "rival": 0.7890625,
+    "difference": 0.07291666666666667,
+    "interval": [
+     -0.009114583333333334,
+     0.14586588541666665
+    ]
+   },
+   "auroc": 0.9024477271105402,
+   "hidden_state_minus_this": -0.002806917386236618,
+   "difference_interval": [
+    -0.08209136823772518,
+    0.09432263501201367
+   ]
+  }
+ ],
+ "free_writing_check": {
+  "requests": 96,
+  "wrote_a_call": 96,
+  "same_name_as_forced": 96,
+  "right_tool_free": 63,
+  "right_tool_forced": 63
+ },
+ "model_on_training_wordings": 1.0
+}

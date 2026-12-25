@@ -1,6 +1,6 @@
 """Byte-pair-encoding tokenizer, encode and decode only.
 
-Copied and shortened from gpt-from-scratch-toolcalling (same author, MIT). The training code
+Copied and shortened from pytorch-gpt-tool-calling (same author, MIT). The training code
 stays there.
 """
 

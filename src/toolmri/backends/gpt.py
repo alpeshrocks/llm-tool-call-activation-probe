@@ -38,7 +38,7 @@ def runs_folder() -> Path:
     override = os.environ.get("TOOLMRI_GPT_RUNS")
     if override:
         return Path(override)
-    return Path(__file__).resolve().parents[4] / "gpt-from-scratch-toolcalling" / "runs"
+    return Path(__file__).resolve().parents[4] / "pytorch-gpt-tool-calling" / "runs"
 
 
 def _pad(rows: Sequence[Sequence[int]]) -> Tensor:

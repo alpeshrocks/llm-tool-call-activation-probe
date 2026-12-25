@@ -1,4 +1,4 @@
-# tool-call-mri
+# llm-tool-call-activation-probe
 
 Reads a language model's hidden states to see which tool it is about to call, and tests whether that is good enough to stop a wrong call before it runs.
 
@@ -78,7 +78,7 @@ make check    # lint, types, tests
 uv run toolmri report  # rebuild every table and the scan page
 ```
 
-`make demo` runs the 3.4M GPT live when [gpt-from-scratch-toolcalling](https://github.com/alpeshrocks/gpt-from-scratch-toolcalling) sits next to this folder with its trained checkpoints and `make results` has been run once. Otherwise it replays stored readings and says so.
+`make demo` runs the 3.4M GPT live when [pytorch-gpt-tool-calling](https://github.com/alpeshrocks/pytorch-gpt-tool-calling) sits next to this folder with its trained checkpoints and `make results` has been run once. Otherwise it replays stored readings and says so.
 
 Running the models again:
 
@@ -134,7 +134,7 @@ A tool vector is the average hidden state over example requests for one tool. Th
 
 - The method is from Zekun Wu, Ze Wang, Seonglae Cho, Yufei Yang, Adriano Koshiyama, Sahan Bulathwela and Maria Perez-Ortiz, [Tool Calling is Linearly Readable and Steerable in Language Models](https://arxiv.org/abs/2605.07990) (2026). They also test a request-only encoder, an output-direction control and an error signal. The code here is written from the paper's text, not from its code.
 - Earlier work on reading tool errors from hidden states: Healy et al., [Internal Representations as Indicators of Hallucinations in Agent Tool Selection](https://arxiv.org/abs/2601.05214), and Yeats et al., [The Calls are Coming from Inside the Model](https://arxiv.org/abs/2608.27750).
-- The scratch GPT, its tokenizer and the twelve home tools come from [gpt-from-scratch-toolcalling](https://github.com/alpeshrocks/gpt-from-scratch-toolcalling), same author, MIT.
+- The scratch GPT, its tokenizer and the twelve home tools come from [pytorch-gpt-tool-calling](https://github.com/alpeshrocks/pytorch-gpt-tool-calling), same author, MIT.
 - [Qwen2.5](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) weights by the Qwen team, 4-bit versions by mlx-community, Apache-2.0. Not included here.
 
 MIT licence.

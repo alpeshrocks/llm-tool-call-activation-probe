@@ -1,6 +1,6 @@
 """The scratch GPT, forward pass only, opened up so hidden states can be read and edited.
 
-Weights, shapes and arithmetic follow gpt-from-scratch-toolcalling (same author, MIT): pre-norm
+Weights, shapes and arithmetic follow pytorch-gpt-tool-calling (same author, MIT): pre-norm
 blocks, rotary positions, RMSNorm, tied output matrix. Training code and caches are left out.
 """
 
